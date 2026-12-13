@@ -1,0 +1,35 @@
+name: Fedora 45 FaceTime HD
+on:
+  push:
+    branches: [fedora-45]
+    paths: [.github/workflows/camera-fedora45.yml]
+permissions:
+  contents: read
+jobs:
+  camera:
+    runs-on: ubuntu-latest
+    container: fedora:45
+    timeout-minutes: 25
+    env:
+      K: 7.2.11-300.fc45.x86_64
+    steps:
+      - name: Build for MacBook9,1
+        shell: bash
+        run: |
+          set -euo pipefail
+          dnf install -y git gcc make elfutils-libelf-devel kmod openssl perl
+          dnf install -y "kernel-devel-$K" || dnf --setopt=localpkg_gpgcheck=True install -y "https://kojipkgs.fedoraproject.org/packages/kernel/7.2.11/300.fc45/x86_64/kernel-devel-$K.rpm"
+          git clone https://github.com/patjak/facetimehd.git src
+          git -C src checkout --detach 6dc8cd85e87993ff21cb01eb333ff42afb058551
+          make -j2 -C "/usr/src/kernels/$K" M="$PWD/src" modules
+          mkdir out
+          cp src/facetimehd.ko out/
+          cd out
+          modinfo facetimehd.ko > module.txt
+          test "$(modinfo -F vermagic facetimehd.ko | cut -d' ' -f1)" = "$K"
+          sha256sum facetimehd.ko > SHA256SUMS
+      - uses: actions/upload-artifact@v4
+        with:
+          name: facetimehd-${{ env.K }}
+          path: out/
+          if-no-files-found: error
