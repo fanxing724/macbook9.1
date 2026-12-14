@@ -17,7 +17,7 @@
 
 | 系统 | 从这里开始 |
 | --- | --- |
-| [Fedora 45](fedora-45/) | [硬件状态](fedora-45/README.md#硬件状态) · [中文虚拟终端](fedora-45/README.md#中文虚拟终端) · [摄像头构建](fedora-45/README.md#摄像头构建) |
+| [Fedora 45](fedora-45/) | [硬件状态](fedora-45/README.md#硬件状态) · [扬声器](fedora-45/audio.md) · [中文虚拟终端](fedora-45/README.md#中文虚拟终端) · [摄像头构建](fedora-45/README.md#摄像头构建) |
 | [Ubuntu 26.04](ubuntu/) | [扬声器](ubuntu/docs/ubuntu26.04-audio-fixed.md) · [蓝牙](ubuntu/docs/ubuntu26.04-bluetooth.md) · [摄像头](ubuntu/docs/ubuntu26.04-camera.md) · [下载与校验文件](ubuntu/downloads/) |
 | [Ubuntu 24.04](ubuntu/docs/ubuntu24.04-history.md) | 早期驱动安装和排查记录 |
 

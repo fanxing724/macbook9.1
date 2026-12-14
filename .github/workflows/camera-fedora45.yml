@@ -1,8 +1,9 @@
 name: Fedora 45 FaceTime HD
 on:
+  workflow_dispatch:
   push:
-    branches: [fedora-45]
-    paths: [.github/workflows/camera-fedora45.yml]
+    branches: [main, fedora-45]
+    paths: [.github/workflows/camera-fedora45.yml, ubuntu/patches/0004-facetimehd-complete-command-on-exit.patch]
 permissions:
   contents: read
 jobs:
@@ -13,6 +14,7 @@ jobs:
     env:
       K: 7.2.11-300.fc45.x86_64
     steps:
+      - uses: actions/checkout@v4
       - name: Build for MacBook9,1
         shell: bash
         run: |
@@ -21,6 +23,7 @@ jobs:
           dnf install -y "kernel-devel-$K" || dnf --setopt=localpkg_gpgcheck=True install -y "https://kojipkgs.fedoraproject.org/packages/kernel/7.2.11/300.fc45/x86_64/kernel-devel-$K.rpm"
           git clone https://github.com/patjak/facetimehd.git src
           git -C src checkout --detach 6dc8cd85e87993ff21cb01eb333ff42afb058551
+          git -C src apply ../ubuntu/patches/0004-facetimehd-complete-command-on-exit.patch
           make -j2 -C "/usr/src/kernels/$K" M="$PWD/src" modules
           mkdir out
           cp src/facetimehd.ko out/
